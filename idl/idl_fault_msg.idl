@@ -1,0 +1,17 @@
+module FaultMsg{
+    // 故障上报消息
+    @extensibility(FINAL)
+    struct FaultRaiseMsg {
+        long  fault_id;      // 故障ID
+        long  device_pos;    // 设备位置/模块名
+        long long   occur_time;    // 发生时间戳(秒)
+    };
+    
+    // 故障恢复消息
+    @extensibility(FINAL)
+    struct FaultReleaseMsg {
+        long  fault_id;      // 故障ID
+        long  device_pos;    // 设备位置/模块名
+        long long   recover_time;  // 恢复时间戳(秒)
+    };
+};

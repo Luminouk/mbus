@@ -1,0 +1,24 @@
+#include "idl_common.idl"
+
+module Display
+{
+    @extensibility(FINAL)
+    enum ElementType {
+        BACKGROUND_DDS,
+        FOREGROUND_DDS,
+        SCROLLING_TEXT_DDS
+    };
+
+    @extensibility(FINAL)
+    struct GraphicElement {
+        ElementType type;
+        string<255> path;
+        long width;
+        long height;
+        long start_x;
+        long start_y;
+        octet alpha;
+        long scroll_speed;
+        long lifetime_ms;
+    };
+};

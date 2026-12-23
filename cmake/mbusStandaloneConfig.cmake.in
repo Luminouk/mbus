@@ -1,0 +1,12 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+find_dependency(CycloneDDS REQUIRED)
+@MBUS_STANDALONE_EXTRA_DEPENDENCIES@
+
+include("${CMAKE_CURRENT_LIST_DIR}/mbusTargets.cmake")
+
+set(mbus_c_FOUND @MBUS_STANDALONE_HAS_C@)
+set(mbus_cxx_FOUND @MBUS_STANDALONE_HAS_CXX@)
+
+check_required_components(mbus)

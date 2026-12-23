@@ -1,0 +1,40 @@
+# include "idl_common.idl"
+
+module RobotControl
+{
+    @extensibility(FINAL)@nested
+    struct BodyState
+    {
+        Common::AttitudeAngles attitude;
+        Common::Velocity3D linear_velocity;
+        Common::Velocity3D angular_velocity;
+        float height;
+    };
+
+    @extensibility(FINAL)@nested
+    struct GripperState
+    {
+        boolean is_valid;
+        Common::Position3D position;
+        Common::AttitudeAngles attitude;
+        Common::Velocity3D linear_velocity;
+        float opening;
+    };
+
+    @extensibility(FINAL)
+    struct Control
+    {
+        Common::RobotMode mode;
+        BodyState body;
+        @optional
+        GripperState left_gripper;
+        @optional
+        GripperState right_gripper;
+    };
+
+    @extensibility(FINAL)
+    struct Debug
+    {
+        float time_stamp;
+    };
+};

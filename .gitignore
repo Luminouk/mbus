@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+*.idlpy_manifest
+_build
+build
+install/opt/mbus/wheels/
+python/dist/
+python/build/
+c/idl
+cpp/idl
+python/mbus/idl
+# Generated from idl/topics.json by idl/gen_topics.py
+c/mbus_topics.h
+cpp/mbus_topics.hpp
+python/mbus/topics.py
+test.sh
+*.egg-info
+install/usr
+*.deb
+package.mk

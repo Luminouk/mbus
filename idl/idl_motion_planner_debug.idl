@@ -1,0 +1,56 @@
+# include "idl_common.idl"
+
+// Per-step debug / introspection stream published by motion-planner.
+// Carries the intermediate results of one control tick so external tools can
+// plot/inspect the planning pipeline and the measured foot contact forces.
+module MotionPlannerDebug
+{
+    const uint32 MP_LEG_CNT = 6;
+
+    // Foot contact force (ground-reaction), Newtons.
+    @extensibility(FINAL)@nested
+    struct Force3D
+    {
+        float x;
+        float y;
+        float z;
+    };
+
+    // Per-leg planner outputs + measured feedback for one control step.
+    @extensibility(FINAL)@nested
+    struct LegDebug
+    {
+        octet leg_id;
+
+        // ── Gait planning result ──
+        octet phase;              // 0 = SWING, 1 = STANCE
+        float swing_progress;     // [0,1]
+        float stance_progress;    // [0,1]
+        float step_length;        // m
+        float period;             // s
+
+        // ── Foot planning result (body frame) ──
+        Common::Position3D foot_target_pos;   // m
+        Common::Velocity3D foot_target_vel;   // m/s
+
+        // ── Real-time estimated foot contact force (body frame) ──
+        Force3D contact_force;                // N
+    };
+
+    // One snapshot of motion-planner internals, published after each control step.
+    @extensibility(FINAL)
+    struct StepDebug
+    {
+        uint64 timestamp_ns;      // control-tick timestamp
+        uint64 frame_id;          // monotonically increasing tick counter
+
+        // ── Body planning result (world frame) ──
+        Common::Position3D     body_pos;        // m
+        Common::AttitudeAngles body_attitude;   // rad (roll, pitch, yaw)
+        Common::Velocity3D     body_vel;        // m/s
+        float                  body_omega;      // body yaw rate (rad/s)
+
+        uint32   leg_count;                     // number of valid entries in legs[]
+        LegDebug legs[MP_LEG_CNT];
+    };
+};

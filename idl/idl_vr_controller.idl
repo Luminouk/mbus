@@ -1,0 +1,61 @@
+#include "idl_common.idl"
+
+module VrController
+{
+    @extensibility(FINAL) @nested
+    struct ControllerButtons
+    {
+        boolean a;
+        boolean b;
+        boolean x;
+        boolean y;
+        boolean menu;
+        boolean joystick_click;
+        boolean trigger;
+        boolean grip;
+    };
+
+    @extensibility(FINAL) @nested
+    struct ControllerTouch
+    {
+        boolean a;
+        boolean b;
+        boolean x;
+        boolean y;
+        boolean joystick;
+        boolean trigger;
+        boolean thumb_rest;
+    };
+
+    @extensibility(FINAL) @nested
+    struct ControllerAnalog
+    {
+        float trigger;
+        float grip;
+        float joystick_x;
+        float joystick_y;
+    };
+
+    @extensibility(FINAL) @nested
+    struct ControllerState
+    {
+        boolean is_active;
+        Common::Position3D position;
+        Common::Quaternion orientation;
+        Common::Velocity3D linear_velocity;
+        Common::Velocity3D angular_velocity;
+        ControllerButtons buttons;
+        ControllerTouch touch;
+        ControllerAnalog analog;
+    };
+
+    @extensibility(FINAL)
+    struct VrControlFrame
+    {
+        uint64 timestamp_ns;
+        uint32 sequence_id;
+        ControllerState head;
+        ControllerState left;
+        ControllerState right;
+    };
+};

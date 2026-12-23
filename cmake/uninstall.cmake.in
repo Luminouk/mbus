@@ -1,0 +1,22 @@
+if(NOT EXISTS "@CMAKE_CURRENT_BINARY_DIR@/install_manifest.txt")
+  message(FATAL_ERROR "Cannot find install manifest: @CMAKE_CURRENT_BINARY_DIR@/install_manifest.txt")
+endif()
+
+file(READ "@CMAKE_CURRENT_BINARY_DIR@/install_manifest.txt" installed_files)
+string(REGEX REPLACE "\n$" "" installed_files "${installed_files}")
+string(REPLACE "\n" ";" installed_files "${installed_files}")
+
+foreach(installed_file ${installed_files})
+  if(EXISTS "${installed_file}" OR IS_SYMLINK "${installed_file}")
+    message(STATUS "Removing ${installed_file}")
+    file(REMOVE "${installed_file}")
+  endif()
+endforeach()
+
+set(mbus_package_dir "@CMAKE_INSTALL_PREFIX@/lib/cmake/mbus")
+if(EXISTS "${mbus_package_dir}")
+  file(GLOB remaining_package_files "${mbus_package_dir}/*")
+  if(NOT remaining_package_files)
+    file(REMOVE_RECURSE "${mbus_package_dir}")
+  endif()
+endif()

@@ -1,0 +1,13 @@
+module WebRTCSignaling
+{
+    @extensibility(FINAL)
+    struct WebRTCSignal 
+    {
+        string<16> type;
+        string<512> sdp;
+        string<16> call_type;
+        string<512> ice_candidate;
+        string<16> sdp_mid;
+        int32 sdp_mline_index;
+    };
+};

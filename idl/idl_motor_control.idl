@@ -1,0 +1,59 @@
+# include "idl_common.idl"
+
+module MotorControl
+{
+    const uint32 MC_MAX_MOTOR_CNT = 24;
+
+    @extensibility(FINAL)@nested
+    struct MotorCmd
+    {
+        float pos;
+        float kp;
+        float dq;
+        float kd;
+        float tau;
+    };
+
+    @extensibility(FINAL)@nested
+    struct MotorState
+    {
+        octet isvalid;
+        float pos;
+        float dq;
+        float tau;
+        octet status;
+        float fpc_temper;
+        float pcb_temper;
+    };
+
+    @extensibility(FINAL)@nested
+    struct ImuData
+    {
+        octet imu_data_valid; 
+        octet mag_data_valid;
+        uint32 imu_timestamp;
+ 	uint32 mag_timestamp;
+        Common::Accelerometer3D acc;
+        Common::Velocity3D gyro;
+        Common::Magnetometer3D mag;
+    };
+
+    @extensibility(FINAL)
+    struct Control
+    {
+        uint64 timestamp_ns;
+        uint16 sequence_id;
+        uint32 motor_count;
+        MotorCmd motors[MC_MAX_MOTOR_CNT];
+    };
+
+    @extensibility(FINAL)
+    struct State
+    {
+        uint16 sequence_id;
+        uint32 motor_count;
+        MotorState motors[MC_MAX_MOTOR_CNT];
+        ImuData imu;
+        uint64 source_timestamp_ns;
+    };
+};

@@ -1,0 +1,15 @@
+# include "idl_common.idl"
+
+module Imu
+{
+    @extensibility(FINAL)
+    struct ImuOutput
+    {
+        uint64 timestamp_ns;
+        Common::Accelerometer3D acc;
+        Common::Velocity3D vel;
+        Common::Position3D pos;
+        Common::Velocity3D gyro;
+        Common::Quaternion q;
+    };
+};

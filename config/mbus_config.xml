@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CycloneDDS xmlns="https://cdds.io/config"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="https://cdds.io/config https://raw.githubusercontent.com/eclipse-cyclonedds/cyclonedds/master/etc/cyclonedds.xsd">
+    <Domain Id="0">
+        <Compatibility>
+        </Compatibility>
+
+        <General>
+            <Interfaces>
+                <NetworkInterface name="lo"/>
+                <NetworkInterface name="eth2"/>
+                <NetworkInterface name="wlan0" presence_required="false"/>
+                <NetworkInterface name="eth0" presence_required="false"/>
+            </Interfaces>
+            <AllowMulticast>true</AllowMulticast> 
+        </General>
+
+        <Discovery>
+            <!-- Probe local discovery ports forever: a process started before
+                 wlan0/eth0 is up selects only lo, which has no multicast on Linux;
+                 without a never-pruned localhost peer it can never discover
+                 participants started more than InitialLocatorPruneDelay (30s) later. -->
+            <Peers>
+                <Peer Address="127.0.0.1" PruneDelay="inf"/>
+            </Peers>
+            <LeaseDuration>10s</LeaseDuration>
+        </Discovery>
+
+        <Internal>
+            <HeartbeatInterval>2s</HeartbeatInterval>
+        </Internal>
+
+        <Sizing>
+        </Sizing>
+
+        <Threads>
+        </Threads>
+
+        <Tracing>
+            <!-- <Verbosity>finer</Verbosity>
+            <OutputFile>cyclonedds_${CYCLONEDDS_PID}.log</OutputFile> -->
+        </Tracing>
+    </Domain>
+
+    <!-- Domain 1: Video streaming — shared memory for local, UDP for remote -->
+    <Domain Id="1">
+
+        <General>
+            <Interfaces>
+                <NetworkInterface name="lo"/>
+                <NetworkInterface name="eth2"/>
+                <NetworkInterface name="wlan0" presence_required="false"/>
+                <NetworkInterface name="eth0" presence_required="false"/>
+            </Interfaces>
+            <AllowMulticast>true</AllowMulticast>
+        </General>
+
+        <Discovery>
+            <!-- Probe local discovery ports forever: a process started before
+                 wlan0/eth0 is up selects only lo, which has no multicast on Linux;
+                 without a never-pruned localhost peer it can never discover
+                 participants started more than InitialLocatorPruneDelay (30s) later. -->
+            <Peers>
+                <Peer Address="127.0.0.1" PruneDelay="inf"/>
+            </Peers>
+            <LeaseDuration>10s</LeaseDuration>
+        </Discovery>
+
+        <Internal>
+            <HeartbeatInterval>2s</HeartbeatInterval>
+        </Internal>
+
+        <Tracing>
+        </Tracing>
+    </Domain>
+</CycloneDDS>

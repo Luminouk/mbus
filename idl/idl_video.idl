@@ -1,0 +1,23 @@
+module Video
+{
+    @extensibility(FINAL)
+    enum Format
+    {
+        @value(0) FORMAT_UNKNOWN,
+        @value(1) FORMAT_NV12,
+        @value(2) FORMAT_JPEG,
+        @value(3) FORMAT_H264
+    };
+
+    @extensibility(FINAL)
+    struct RawImage
+    {
+        unsigned long width;
+        unsigned long height;
+        unsigned long step;
+        unsigned long long timestamp;
+        unsigned long frame_seq;
+        Format format;
+        sequence<octet> data;
+    };
+};

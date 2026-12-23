@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mbus"
+version = "2.0.0"
+description = "Python wrapper and IDL package for mbus"
+requires-python = ">=3.10"
+dependencies = ["cyclonedds"]
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["mbus", "mbus.*"]
+
+
